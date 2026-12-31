@@ -57,13 +57,14 @@ MyGame/
 This takes about two minutes. You'll move something while the game is running, and keep it there.
 
 1. Open any level, or make one with **File → New Level → Basic**.
-2. Drag a cube into the level: click the **Add** button (a box with a plus) in the toolbar, then **Shapes → Cube**.
+2. Add a cube: click the **Add** button (a box with a plus) in the toolbar, point at **Shapes**, and drag **Cube** out into the level.
 3. Press **Play**.
 4. Press <kbd>F8</kbd>. This lets go of your character, so you can click on things while the game keeps running.
-5. Click the cube, then drag one of its colored arrows to move it.
-6. Press **Stop**. The cube jumps back, and the **Changes from Play** window opens.
-7. Tick the row for your cube and click **Keep 1 ticked**. The cube moves to where you put it.
-8. Save your level with <kbd>Ctrl</kbd>+<kbd>S</kbd>.
+5. In the **Outliner**, the list of everything in your level, type `cube` in the search box and double-click **Cube**. This takes you to it.
+6. Drag one of the cube's arrows to move it.
+7. Press **Stop**. The cube jumps back, and the **Changes from Play** window opens.
+8. Tick the row for your cube and click **Keep 1 ticked**. The cube moves to where you put it.
+9. Save your level with **File → Save Current Level**. If it's a new level, Unreal asks you to name it.
 
 ![A cube is dragged to a new spot during play, then kept after pressing Stop](docs/KeepPlayChanges/move-in-viewport.gif)
 
