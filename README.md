@@ -8,7 +8,7 @@ React and Vite site for Unreal Engine plugins. Run `npm ci`, then `npm run dev`.
 2. Add src/guides/ID/ID---Docs.md, replacing both IDs with the record id. Optional files use the same pattern with Overview and Changelog. Start each release section with a heading like `## [1.0.0] – Initial release`. Use fenced cpp blocks for C++ examples.
 3. Use only trusted Markdown. Guides render embedded HTML. Check the search results, release picker, image paths, engine versions and Fab link before publication.
 
-Only add published listings. Remove the associated guide folder and assets when deleting a listing. The catalog hides its filters and release navigation when empty.
+Leave out fab to list a plugin as "Coming soon" until its listing is published. Put guide pictures in public/docs/ID/ and link them as docs/ID/name.gif. Remove the associated guide folder and assets when deleting a listing. The catalog hides its filters and release navigation when empty.
 
 ## Checks and deployment
 

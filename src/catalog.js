@@ -1,5 +1,31 @@
 // Add published products here. See README.md for the required guide structure.
-export const plugins = [];
+import { ListChecks } from "lucide-react";
+const docs = import.meta.env.BASE_URL + "docs/";
+export const plugins = [
+  {
+    id: "KeepPlayChanges",
+    name: "Keep Play Changes",
+    category: "Editor tools",
+    Icon: ListChecks,
+    summary:
+      "Keep the changes you make while playing. Press Stop, tick the ones you want, and they're saved to your level or Blueprints.",
+    engine: "5.0–5.9",
+    // Set fab to the listing URL when it is published. Without it the site says "Coming soon".
+    features: [
+      "Lists everything you changed by hand during play, with before and after.",
+      "Keeps settings, positions, and actors and components you add or delete.",
+      "Works on characters that only exist while playing, by saving to their Blueprint.",
+      "Saves to one actor in the level, or to its Blueprint for every copy.",
+      "Undo everything you kept with one Ctrl+Z.",
+    ],
+    screenshots: [
+      {
+        src: docs + "KeepPlayChanges/keep-a-change.gif",
+        alt: "A character's jump height is raised during play, then kept after pressing Stop",
+      },
+    ],
+  },
+];
 const sources = import.meta.glob("./guides/**/*.md", {
   query: "?raw",
   import: "default",

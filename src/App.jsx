@@ -209,7 +209,7 @@ function Library({ type }) {
   ) : logs ? (
     "Select a plugin to review changes by version."
   ) : (
-    "Search installation instructions and troubleshooting tips."
+    "Installation help and full guides for each plugin."
   );
   if (!list.length)
     return (
@@ -292,16 +292,20 @@ function Library({ type }) {
                 </div>
               )}
               <div className="description">
-                <h3>
+                <h2>
                   <Link to={"/plugins/" + p.id}>{p.name}</Link>
-                </h3>
+                </h2>
                 <p>{p.summary}</p>
               </div>
               <small>UE {p.engine}</small>
               <div className="links">
-                <a className="btn primary" href={p.fab}>
-                  View on Fab <ArrowUpRight />
-                </a>
+                {p.fab ? (
+                  <a className="btn primary" href={p.fab}>
+                    View on Fab <ArrowUpRight />
+                  </a>
+                ) : (
+                  <span className="soon">Coming soon</span>
+                )}
                 <Link
                   className="guide"
                   aria-label={"Docs for " + p.name}
@@ -375,9 +379,13 @@ function Product() {
         {history?.versions.length > 0 &&
           " · Latest documented release " + history.versions[0]}
       </p>
-      <a className="btn primary" href={p.fab}>
-        View on Fab <ArrowUpRight />
-      </a>
+      {p.fab ? (
+        <a className="btn primary" href={p.fab}>
+          View on Fab <ArrowUpRight />
+        </a>
+      ) : (
+        <span className="soon">Coming soon to Fab</span>
+      )}
       <div className="actions">
         {["Docs", "Overview", "Changelog"].map(
           (k) =>
@@ -393,6 +401,16 @@ function Product() {
             ),
         )}
       </div>
+      {p.screenshots?.map((s) => (
+        <img className="shot" key={s.src} src={s.src} alt={s.alt} />
+      ))}
+      {p.features && (
+        <ul className="features">
+          {p.features.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      )}
       {guide.sections.length > 0 && (
         <section className="topics">
           <h2>In this guide</h2>
@@ -414,12 +432,6 @@ function Product() {
           alt={p.name + " original plugin artwork"}
         />
       )}
-      {p.features?.map((f) => (
-        <p key={f}>{f}</p>
-      ))}
-      {p.screenshots?.map((s) => (
-        <img key={s.src} src={s.src} alt={s.alt} />
-      ))}
     </Page>
   );
 }

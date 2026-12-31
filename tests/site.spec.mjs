@@ -113,12 +113,12 @@ test("catalog and general documentation flow", async ({ page }) => {
   }
   await page.goto("./#/docs");
   const input = page.getByRole("searchbox");
-  await input.pressSequentially("troubleshooting");
+  await input.pressSequentially("missing assets");
   await expect(page.locator(".rows a")).toHaveCount(1);
   await page.locator(".rows a").click();
   await expect(page.locator("article h1")).toHaveText("Installation guide");
   await page.goBack();
-  await expect(input).toHaveValue("troubleshooting");
+  await expect(input).toHaveValue("missing assets");
   await input.fill("no-such-document");
   await page.locator(".reset").click();
   await expect(page.locator(".rows a")).toHaveCount(

@@ -646,7 +646,7 @@ hr {
 .description {
   flex: 1;
 }
-.description h3 {
+.description h2 {
   margin: 0 0 4px;
   font-size: 20px;
   letter-spacing: -0.025em;
@@ -742,7 +742,7 @@ hr {
     grid-template-columns: 38px 1fr auto;
     gap: 12px;
   }
-  .description h3 {
+  .description h2 {
     font-size: 18px;
   }
   .guide {
@@ -775,7 +775,7 @@ hr {
 .product:focus-within {
   background: #ffffff04;
 }
-.description h3 a:after {
+.description h2 a:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1052,5 +1052,66 @@ p .inline {
   }
   .availability {
     padding: 14px;
+  }
+}
+
+/* Plugin pages and guide images */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #5a3a1c;
+  border-radius: 999px;
+  background: #22180f;
+  color: #ffc58a;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.shot,
+article img {
+  border: 1px solid #2f2f35;
+  border-radius: 8px;
+}
+.shot {
+  display: block;
+  width: min(100%, 860px);
+  margin: 34px 0 22px;
+}
+.features {
+  margin: 0;
+  padding-left: 20px;
+  max-width: 760px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+article kbd {
+  padding: 2px 7px;
+  border: 1px solid #45454c;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #1d1d21;
+  color: white;
+  font:
+    0.82em "IBM Plex Mono",
+    monospace;
+  white-space: nowrap;
+}
+article li {
+  margin: 6px 0;
+}
+article p:has(> .zoom) {
+  max-width: none;
+}
+@media (max-width: 600px) {
+  article .table table {
+    width: 100%;
+    min-width: 0;
+  }
+  article th,
+  article td {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

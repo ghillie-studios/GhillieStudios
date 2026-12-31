@@ -11,7 +11,7 @@ hljs.registerLanguage("cpp", cpp);
 function Code({ node, children }) {
   const [status, set] = useState("Copy");
   const code = node.children[0]?.children?.[0]?.value;
-  if (!code) return <pre>{children}</pre>;
+  if (!code) return <pre tabIndex={0}>{children}</pre>;
   const highlight = /language-(cpp|c\+\+)/.test(children.props.className);
   async function copy() {
     try {
@@ -25,7 +25,7 @@ function Code({ node, children }) {
   return (
     <div className="snippet">
       <button onClick={copy}>{status}</button>
-      <pre>
+      <pre tabIndex={0}>
         {highlight ? (
           <code
             dangerouslySetInnerHTML={{
@@ -41,11 +41,15 @@ function Code({ node, children }) {
 }
 const components = {
   pre: Code,
-  img: ({ src, alt }) => (
-    <a href={src} target="_blank" rel="noreferrer">
-      <img src={src} alt={alt || "Open full-size screenshot"} />
-    </a>
-  ),
+  // Guides write image paths as docs/PLUGIN/name.gif, from the public folder.
+  img: ({ src, alt }) => {
+    const url = src.startsWith("docs/") ? import.meta.env.BASE_URL + src : src;
+    return (
+      <a className="zoom" href={url} target="_blank" rel="noreferrer">
+        <img src={url} alt={alt || "Open full-size screenshot"} />
+      </a>
+    );
+  },
   a: ({ href, children }) =>
     href?.startsWith("/") ? (
       <Link to={href}>{children}</Link>
