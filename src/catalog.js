@@ -1,5 +1,5 @@
 // Add published products here. See README.md for the required guide structure.
-import { ListChecks } from "lucide-react";
+import { ListChecks, Type } from "lucide-react";
 const docs = import.meta.env.BASE_URL + "docs/";
 export const plugins = [
   {
@@ -22,6 +22,29 @@ export const plugins = [
       {
         src: docs + "KeepPlayChanges/keep-a-change.gif",
         alt: "A character's jump height is raised during play, then kept after pressing Stop",
+      },
+    ],
+  },
+  {
+    id: "LivelyText",
+    name: "Lively Text",
+    category: "UI",
+    Icon: Type,
+    summary:
+      "Animated text for dialogue and menus. Make words wave, shake or shine with simple tags, and type them out letter by letter.",
+    engine: "5.0–5.9",
+    features: [
+      "21 effects: 12 that keep moving and 9 that play as letters appear.",
+      "A typewriter with pauses, speeds, waits, events and a typing sound.",
+      "One function runs a whole conversation from your Next button.",
+      "Menu text that moves only when the player points at it.",
+      "Make your own tags, and your own effects in Blueprint or C++.",
+      "Reduce Motion, for players who feel sick from moving text.",
+    ],
+    screenshots: [
+      {
+        src: docs + "LivelyText/hero.gif",
+        alt: "A line of dialogue types itself out, with words that shake, wave and shine in rainbow colors",
       },
     ],
   },
