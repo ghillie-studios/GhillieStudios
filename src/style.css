@@ -1114,4 +1114,8 @@ article p:has(> .zoom) {
     white-space: normal;
     overflow-wrap: anywhere;
   }
+  /* Keep short tags such as <wave> in one piece. */
+  article td:first-child {
+    overflow-wrap: break-word;
+  }
 }
