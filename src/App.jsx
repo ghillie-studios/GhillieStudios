@@ -251,7 +251,7 @@ function Library({ type }) {
         <div className="actions">
           <Link className="btn" to="/support">
             <Mail />
-            Contact the studio
+            Get support
           </Link>
         </div>
       </Page>
@@ -449,8 +449,8 @@ function Support() {
   }
   return (
     <Page
-      title="Support"
-      lead="For studio inquiries, documentation corrections or bug reports, email Ghillie Studios."
+      title="Get support"
+      lead="Need help with one of our plugins? Email us. We check our email several times a day, every day, and we reply as quickly as we can."
     >
       <div className="actions contact">
         <div className="email">
@@ -480,14 +480,16 @@ function Support() {
       </div>
       <h2>What to include</h2>
       <p>
-        Include your plugin build, engine version, platform and the steps that
-        led to the issue. Remove private information from logs before sharing
-        them.
+        Tell us which plugin you use, your Unreal Engine version, what you did
+        and what happened. A screenshot helps too. The Report a bug button
+        opens an email with these questions already in it. Remove private
+        information from logs before you send them to us.
       </p>
-      <h2>Installation help</h2>
+      <h2>Find an answer right away</h2>
       <p>
-        Check the installation guide and FAQ for help finding plugins in your
-        library and enabling them in a project.
+        Every plugin has a guide that covers common problems. The
+        installation guide and FAQ help you find your plugins and turn them on
+        in a project.
       </p>
       <Link className="inline" to="/docs">
         Browse documentation →
@@ -514,7 +516,7 @@ export default function App() {
       guides.find((g) => g.url === pathname)?.title ||
       plugins.find((p) => pathname === "/plugins/" + p.id)?.name ||
       (pathname === "/support"
-        ? "Support"
+        ? "Get support"
         : pathname.startsWith("/docs/")
           ? "Documentation"
           : "Page not found");
@@ -592,7 +594,7 @@ export default function App() {
           <Brand />
           <small>© {new Date().getFullYear()} Ghillie Studios</small>
           <Link to="/about">About</Link>
-          <Link to="/support">Support</Link>
+          <Link to="/support">Get support</Link>
         </div>
       </footer>
     </>

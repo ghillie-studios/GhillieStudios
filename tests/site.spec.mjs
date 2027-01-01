@@ -147,12 +147,30 @@ test("mobile keyboard navigation, outside dismissal and support", async ({
     "href",
     "mailto:ghilliestudio@gmail.com",
   );
-  await expect(page.getByText("Report a bug")).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Report a bug" })).toHaveAttribute(
     "href",
     /^mailto:ghilliestudio@gmail\.com\?subject=Plugin%20bug/,
   );
   await page.locator("header .brand").click();
   await expect(page.locator(".product")).toHaveCount(products.length);
+});
+test("Get support is on every page and shows the email", async ({ page }) => {
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 740 });
+    for (const path of ["/", "/docs", "/docs/md/Docs---FAQ", "/about"]) {
+      await page.goto("./#" + path);
+      await page
+        .getByRole("link", { name: "Get support" })
+        .filter({ visible: true })
+        .first()
+        .click();
+      await expect(page.locator("main h1")).toHaveText("Get support");
+      await expect(page.locator(".email a")).toHaveText(
+        "ghilliestudio@gmail.com",
+      );
+      await expect(page.locator("main")).toContainText("several times a day");
+    }
+  }
 });
 test("missing pages have a recovery path", async ({ page }) => {
   for (const path of ["/plugins/missing", "/docs/md/missing", "/missing"]) {

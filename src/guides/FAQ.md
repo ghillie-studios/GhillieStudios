@@ -1,5 +1,9 @@
 # Frequently asked questions
 
+## How do I get support?
+
+Email us at [ghilliestudio@gmail.com](mailto:ghilliestudio@gmail.com). We check our email several times a day, every day, and we reply as quickly as we can. The [Get support](/support) page lists what to include.
+
 ## Where can I find a past purchase?
 
 Check the Fab library for the Epic account you used to buy the plugin. For account and purchase issues, [contact Fab support](https://support.fab.com/).
