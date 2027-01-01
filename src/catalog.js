@@ -1,5 +1,5 @@
 // Add published products here. See README.md for the required guide structure.
-import { ListChecks, Type } from "lucide-react";
+import { ListChecks, Sheet, Type, ImageDown, Footprints } from "lucide-react";
 const docs = import.meta.env.BASE_URL + "docs/";
 export const plugins = [
   {
@@ -45,6 +45,75 @@ export const plugins = [
       {
         src: docs + "LivelyText/hero.gif",
         alt: "A line of dialogue types itself out, with words that shake, wave and shine in rainbow colors",
+      },
+    ],
+  },
+  {
+    id: "GameDataSheet",
+    name: "Game Data Sheet",
+    category: "Editor tools",
+    Icon: Sheet,
+    summary:
+      "Edit items, Blueprints and Data Tables in one spreadsheet. Type, paste and fill down as in Excel, and see every bulk change before it happens.",
+    engine: "5.0–5.9",
+    features: [
+      "Opens Data Assets, Data Tables and Blueprints, with one row for each.",
+      "Copy and paste to and from Excel or Google Sheets, or export a file and import the changes.",
+      "Raise prices by 10%, round, or find and replace, with a look at the results first.",
+      "Filter, sort and choose your columns, then save the sheet for next time.",
+      "Values that don't fit are refused, with the reason.",
+      "Undo, and a list of everything that isn't saved yet.",
+    ],
+    screenshots: [
+      {
+        src: docs + "GameDataSheet/change-selected.gif",
+        alt: "Every price in a weapons table is selected and raised by 10 percent, after a look at the results",
+      },
+    ],
+  },
+  {
+    id: "TextureShrinker",
+    name: "Texture Shrinker",
+    category: "Editor tools",
+    Icon: ImageDown,
+    summary:
+      "Make hundreds of textures smaller at once. Compare each one before and after first, and bring back any original later.",
+    engine: "5.0–5.9",
+    features: [
+      "Shows every texture before and after, made by Unreal the way your game will show it.",
+      "Makes textures smaller in the game only, or in your project's files too.",
+      "Keeps every original and brings it back exactly as it was.",
+      "Lets you choose a size for each kind of texture, or for a single one.",
+      "Shows how much memory you save before you change anything.",
+      "One Ctrl+Z undoes the whole batch.",
+    ],
+    screenshots: [
+      {
+        src: docs + "TextureShrinker/hero.gif",
+        alt: "A poster is compared before and after, and a folder of textures is made smaller with one click",
+      },
+    ],
+  },
+  {
+    id: "BatchAnimEvents",
+    name: "Batch Anim Events",
+    category: "Animation",
+    Icon: Footprints,
+    summary:
+      "Add footsteps, sounds and other events to a whole animation pack at once. See every change on a timeline before it's made.",
+    engine: "5.0–5.9",
+    features: [
+      "Finds the moment each foot lands and adds your sound or effect there.",
+      "Adds, copies, changes, replaces and removes any kind of notify in many animations at once.",
+      "Copies events between folders by name, for retargeted or updated packs.",
+      "Shows every change on a timeline first. Click a mark to leave it out.",
+      "One Ctrl+Z undoes the whole batch.",
+      "Makes normal Unreal events, so your game doesn't need the plugin.",
+    ],
+    screenshots: [
+      {
+        src: docs + "BatchAnimEvents/hero.gif",
+        alt: "Footsteps are found in a folder of animations and added with one click",
       },
     ],
   },

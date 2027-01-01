@@ -63,8 +63,8 @@ This takes about two minutes. You'll make a line of text with one shaking word.
 1. In the Content Browser, right-click and choose **User Interface → Widget Blueprint**. If Unreal asks for a parent class, pick **User Widget**.
 2. Open it. If the Hierarchy is empty, drag a **Canvas Panel** in from the Palette.
 3. Type `lively` in the Palette's search box and drag **Lively Text** onto the canvas.
-4. Drag its right edge to make it wider.
-5. In the Details panel, find **Text** and type `I'm <shake>freezing</shake> out here!`
+4. Drag its right edge to make it wider, and zoom in with the mouse wheel if the text looks small.
+5. In the Details panel, find **Text** under **Content** and type `I'm <shake>freezing</shake> out here!`
 
 ![Lively Text is dragged from the Palette, and a word between shake tags starts to shake in the designer](docs/LivelyText/add-widget.gif)
 
@@ -78,8 +78,10 @@ The plugin comes with a level that shows every effect, a dialogue box and menu b
 
 1. Open the Content Browser and click its **Settings** button.
 2. Tick **Plugin Content**. It's called **Show Plugin Content** in some Unreal versions. If you installed the plugin from the launcher, tick **Engine Content** too.
-3. Open **Plugins → Lively Text Content → Examples**. From the launcher, it's under **Engine → Plugins**.
-4. Open `L_LivelyTextExamples` and press **Play**.
+3. Click **All** at the top of the folder list, and type `LivelyTextExamples` in the search box.
+4. Open the level `L_LivelyTextExamples` and press **Play**.
+
+The examples are in the folder **Plugins → Lively Text Content → Examples**. If you installed the plugin from the launcher, that's inside **Engine**.
 
 ![Plugin Content is ticked in the Content Browser settings, then the Examples folder is opened](docs/LivelyText/find-examples.gif)
 
@@ -368,11 +370,12 @@ You can make an effect in Blueprint. It decides how one letter looks at one mome
 
 ![Text rocking from side to side with an effect made in Blueprint](docs/LivelyText/own-effect.gif)
 
-1. In the Content Browser, right-click and choose **Blueprint Class**. Under **All Classes**, pick **Lively Text Effect**.
+1. In the Content Browser, right-click and choose **Blueprint Class**. Under **All Classes**, search for `LivelyTextEffect` and pick it.
 2. Open it. In **My Blueprint**, hover over **Functions**, click **Override** and choose **Animate Letter**.
-3. Drag from **Letter** and add **Set members in Lively Letter**. In its Details, tick what you want to change, such as **Rotation**.
-4. Drag from **Info** and add **Break Lively Letter Info** to get the time, the letter's place and so on.
-5. Work out your value, connect it, and connect **Struct Out** to the **Return Node**.
+3. Drag from **Letter** and add **Set members in Lively Letter**. In its Details, open **Lively Text** and tick what you want to change, such as **Rotation**.
+4. Connect the white wire from **Animate Letter** to **Set members**, and on to the **Return Node**. Then connect **Struct Out** to **Return Value**.
+5. Drag from **Info** and add **Break Lively Letter Info**. Click the small arrow at its bottom to see everything it has, such as **Time**.
+6. Work out your value, connect it to **Set members**, and click **Compile**.
 
 ![Time times 6 goes into Sin, then times 20 into Rotation](docs/LivelyText/own-effect-blueprint.png)
 
@@ -380,7 +383,7 @@ This one is `BP_ExampleEffect` in the examples. It takes the time, makes it swin
 
 Your effect now shows up wherever you can choose one: in a widget's **Effects**, and in your own tags. Variables you tick as **Instance Editable** become settings there, and work by name in tags too.
 
-To make one that plays as letters appear, use **Lively Text Appear** as the parent class. **Shown** goes from 0 to 1 as the letter comes in.
+To make one that plays as letters appear, use `LivelyTextAppear` as the parent class. **Shown** goes from 0 to 1 as the letter comes in.
 
 **Animate Letter** runs for every letter on every frame, so keep it small. If you have a lot of text on screen, make the effect in C++.
 
@@ -392,7 +395,7 @@ To make one that plays as letters appear, use **Lively Text Appear** as the pare
 | Index | Its place in the text the effect covers. The first is 0. |
 | Count | How many letters the effect covers. |
 | Word | Which word it's in. The first is 0. |
-| Time | Seconds since the text started. |
+| Time | Seconds the widget has been animating. It keeps counting when the text changes. |
 | Age | Seconds since this letter appeared. |
 | Shown | How far it has appeared, from 0 to 1. Goes back to 0 while the text hides. |
 | Random | A number from 0 to 1 that's different for each letter and never changes. |
