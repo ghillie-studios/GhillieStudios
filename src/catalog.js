@@ -1,5 +1,5 @@
 // Add published products here. See README.md for the required guide structure.
-import { ListChecks, Sheet, Type, ImageDown, Footprints } from "lucide-react";
+import { ListChecks, Sheet, Type, ImageDown, Footprints, SlidersHorizontal } from "lucide-react";
 const docs = import.meta.env.BASE_URL + "docs/";
 export const plugins = [
   {
@@ -114,6 +114,29 @@ export const plugins = [
       {
         src: docs + "BatchAnimEvents/hero.gif",
         alt: "Footsteps are found in a folder of animations and added with one click",
+      },
+    ],
+  },
+  {
+    id: "DropInSettings",
+    name: "Drop-In Settings Menu",
+    category: "UI",
+    Icon: SlidersHorizontal,
+    summary:
+      "A finished settings menu for your players. It finds your game's controls and sounds by itself, and opens with one node.",
+    engine: "5.0–5.9",
+    features: [
+      "Pages for display, graphics, sound, controls and accessibility.",
+      "Finds the keys and sound classes of your game by itself.",
+      "Players can change the keys and controller buttons of your game.",
+      "Live preview in the editor, with a list of what still needs work.",
+      "Six looks to start from, and settings of your own without code.",
+      "Remembers what the player picked, with nothing to connect.",
+    ],
+    screenshots: [
+      {
+        src: docs + "DropInSettings/hero.gif",
+        alt: "The menu is opened in a small game, and brightness, graphics, a key and the colors are changed",
       },
     ],
   },
